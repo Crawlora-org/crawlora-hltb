@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/hltb",
+  "description": "PHP client for Crawlora's hosted HowLongToBeat API. Access game completion times, popular titles, search filters, user profiles, and statistics.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "hltb",
+    "howlongtobeat",
+    "hltb-api",
+    "howlongtobeat-api",
+    "hltb-scraper",
+    "howlongtobeat-scraper",
+    "hltb-data",
+    "howlongtobeat-data",
+    "hltb-game-completion-times",
+    "hltb-popular-titles",
+    "hltb-search-filters",
+    "hltb-user-profiles",
+    "hltb-statistics"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Hltb\\": "src/Crawlora/Hltb/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Hltb\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=hltb-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-hltb",
+    "docs": "https://github.com/Crawlora-org/crawlora-hltb/blob/main/php/README.md"
+  }
+}

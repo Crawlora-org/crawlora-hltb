@@ -1,0 +1,764 @@
+{
+  "platform": "hltb",
+  "operationCount": 10,
+  "operationIds": [
+    "hltb-filters",
+    "hltb-game",
+    "hltb-game-reviews",
+    "hltb-lists",
+    "hltb-popular",
+    "hltb-search",
+    "hltb-stats",
+    "hltb-user-reviews",
+    "hltb-user-stats",
+    "hltb-users"
+  ],
+  "methods": {
+    "filters": "hltb-filters",
+    "game_reviews": "hltb-game-reviews",
+    "game": "hltb-game",
+    "lists": "hltb-lists",
+    "popular": "hltb-popular",
+    "search": "hltb-search",
+    "stats": "hltb-stats",
+    "user_reviews": "hltb-user-reviews",
+    "user_stats": "hltb-user-stats",
+    "users": "hltb-users"
+  },
+  "operations": {
+    "hltb-filters": {
+      "id": "hltb-filters",
+      "method": "GET",
+      "path": "/hltb/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-game-reviews": {
+      "id": "hltb-game-reviews",
+      "method": "GET",
+      "path": "/hltb/game-reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "latest",
+            "score"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HowLongToBeat game id, from hltb_search or hltb_popular",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2127
+        },
+        {
+          "default": "latest",
+          "description": "Review order",
+          "enum": [
+            "latest",
+            "score"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based page of 50 reviews",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-game": {
+      "id": "hltb-game",
+      "method": "GET",
+      "path": "/hltb/game/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HowLongToBeat game id, as returned by hltb_popular or taken from a HowLongToBeat /game/{id} URL",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2127
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-lists": {
+      "id": "hltb-lists",
+      "method": "GET",
+      "path": "/hltb/lists",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "follows",
+            "updated",
+            "totalgames",
+            "totallength",
+            "name"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text list search terms; empty returns the site's browse of all lists",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based result page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-25",
+          "in": "query",
+          "name": "size",
+          "type": "integer"
+        },
+        {
+          "default": "follows",
+          "description": "Sort order",
+          "enum": [
+            "follows",
+            "updated",
+            "totalgames",
+            "totallength",
+            "name"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-popular": {
+      "id": "hltb-popular",
+      "method": "GET",
+      "path": "/hltb/popular",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-search": {
+      "id": "hltb-search",
+      "method": "GET",
+      "path": "/hltb/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "range_category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_hours",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_hours",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "platform_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "genre_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "perspective",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "perspective_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "flow",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "flow_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "modifier",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_pass",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text game search terms; empty returns the site's catalogue browse",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based result page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-25",
+          "in": "query",
+          "name": "size",
+          "type": "integer"
+        },
+        {
+          "default": "popular",
+          "description": "Sort category from hltb_filters sort_categories",
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": "main",
+          "description": "Length range category from hltb_filters range_categories",
+          "in": "query",
+          "name": "range_category",
+          "type": "string"
+        },
+        {
+          "description": "Optional minimum length in whole hours",
+          "in": "query",
+          "name": "min_hours",
+          "type": "integer"
+        },
+        {
+          "description": "Optional maximum length in whole hours",
+          "in": "query",
+          "name": "max_hours",
+          "type": "integer"
+        },
+        {
+          "description": "Comma-separated platform values from hltb_filters platforms",
+          "in": "query",
+          "name": "platform",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "platform_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated genre values from hltb_filters genres",
+          "in": "query",
+          "name": "genre",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "genre_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated perspective values from hltb_filters perspectives",
+          "in": "query",
+          "name": "perspective",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "perspective_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated flow values from hltb_filters flows",
+          "in": "query",
+          "name": "flow",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "flow_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated release years from hltb_filters years",
+          "in": "query",
+          "name": "year",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "year_mode",
+          "type": "string"
+        },
+        {
+          "description": "Modifier from hltb_filters modifiers",
+          "in": "query",
+          "name": "modifier",
+          "type": "string"
+        },
+        {
+          "description": "Apply the site's Game Pass toggle",
+          "in": "query",
+          "name": "game_pass",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-stats": {
+      "id": "hltb-stats",
+      "method": "GET",
+      "path": "/hltb/stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "genre_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "perspective",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "perspective_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "flow",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "flow_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "platform_mode",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year_mode",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated genre values from hltb_filters genres",
+          "in": "query",
+          "name": "genre",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "genre_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated perspective values from hltb_filters perspectives",
+          "in": "query",
+          "name": "perspective",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "perspective_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated flow values from hltb_filters flows",
+          "in": "query",
+          "name": "flow",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "flow_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated platform values from hltb_filters platforms",
+          "in": "query",
+          "name": "platform",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "platform_mode",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated release years from hltb_filters years",
+          "in": "query",
+          "name": "year",
+          "type": "string"
+        },
+        {
+          "default": "include",
+          "description": "include or exclude",
+          "in": "query",
+          "name": "year_mode",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-user-reviews": {
+      "id": "hltb-user-reviews",
+      "method": "GET",
+      "path": "/hltb/user-reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "user",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "latest",
+            "score",
+            "completion",
+            "alphabetical"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HowLongToBeat user name, from hltb_users",
+          "in": "query",
+          "name": "user",
+          "required": true,
+          "type": "string",
+          "x-example": "tiamat911"
+        },
+        {
+          "default": "latest",
+          "description": "Review order",
+          "enum": [
+            "latest",
+            "score",
+            "completion",
+            "alphabetical"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based page of 50 reviews",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-user-stats": {
+      "id": "hltb-user-stats",
+      "method": "GET",
+      "path": "/hltb/user-stats",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltb-users": {
+      "id": "hltb-users",
+      "method": "GET",
+      "path": "/hltb/users",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "postcount",
+            "name",
+            "gender",
+            "numbacklog",
+            "numcomp"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text user name search terms; empty returns the site's browse of all users",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based result page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-25",
+          "in": "query",
+          "name": "size",
+          "type": "integer"
+        },
+        {
+          "default": "postcount",
+          "description": "Sort order",
+          "enum": [
+            "postcount",
+            "name",
+            "gender",
+            "numbacklog",
+            "numcomp"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

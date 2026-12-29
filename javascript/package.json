@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/hltb",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted HowLongToBeat API. Access game completion times, popular titles, search filters, user profiles, and statistics.",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=hltb-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-hltb/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "hltb", "howlongtobeat", "hltb-api", "howlongtobeat-api", "hltb-scraper", "howlongtobeat-scraper", "hltb-data", "howlongtobeat-data", "hltb-game-completion-times", "hltb-popular-titles", "hltb-search-filters", "hltb-user-profiles", "hltb-statistics"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-hltb",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

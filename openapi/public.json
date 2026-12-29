@@ -1,0 +1,2080 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Community": {
+      "properties": {
+        "backlog_count": {
+          "description": "BacklogCount is the upstream count_backlog.",
+          "example": 19108,
+          "type": "integer"
+        },
+        "completed_count": {
+          "description": "CompletedCount is the upstream count_comp (users who completed the game).",
+          "example": 23049,
+          "type": "integer"
+        },
+        "playing_count": {
+          "description": "PlayingCount is the upstream count_playing.",
+          "example": 659,
+          "type": "integer"
+        },
+        "replay_count": {
+          "description": "ReplayCount is the upstream count_replay.",
+          "example": 1554,
+          "type": "integer"
+        },
+        "retired_count": {
+          "description": "RetiredCount is the upstream count_retired.",
+          "example": 1118,
+          "type": "integer"
+        },
+        "review_count": {
+          "description": "ReviewCount is the number of community reviews behind ReviewScore.",
+          "example": 7453,
+          "type": "integer"
+        },
+        "review_score": {
+          "description": "ReviewScore is the upstream aggregate review score (the site's own\n0-100 community score), not a value computed here.",
+          "example": 84,
+          "type": "integer"
+        },
+        "total_count": {
+          "description": "TotalCount is the upstream count_total.",
+          "example": 55903,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.CompletionLevels": {
+      "properties": {
+        "co_op": {
+          "example": 0,
+          "type": "integer"
+        },
+        "combined": {
+          "example": 0,
+          "type": "integer"
+        },
+        "multiplayer": {
+          "example": 0,
+          "type": "integer"
+        },
+        "platform": {
+          "example": 0,
+          "type": "integer"
+        },
+        "single_player": {
+          "example": 1,
+          "type": "integer"
+        },
+        "speedrun": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ContentRatings": {
+      "properties": {
+        "cero": {
+          "example": "Z",
+          "type": "string"
+        },
+        "esrb": {
+          "example": "M",
+          "type": "string"
+        },
+        "pegi": {
+          "example": "18",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ExternalIDs": {
+      "properties": {
+        "ign": {
+          "example": "5d270a65-2b2c-487d-a7f9-d8921c8f1705",
+          "type": "string"
+        },
+        "itch": {
+          "type": "integer"
+        },
+        "steam": {
+          "example": 1091500,
+          "type": "integer"
+        },
+        "steam_alt": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ExtraTimeEstimates": {
+      "properties": {
+        "co_op": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "multiplayer": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "speedrun": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "speedrun_100": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.FilterCatalog": {
+      "properties": {
+        "flows": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "game_pass_filters": {
+          "items": {
+            "$ref": "#/definitions/hltb.FilterOption"
+          },
+          "type": "array"
+        },
+        "game_review_sorts": {
+          "description": "GameReviewSorts and UserReviewSorts are the sort values of hltb_game_reviews and hltb_user_reviews.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "list_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "modes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "modifiers": {
+          "items": {
+            "$ref": "#/definitions/hltb.FilterOption"
+          },
+          "type": "array"
+        },
+        "perspectives": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "range_categories": {
+          "items": {
+            "$ref": "#/definitions/hltb.FilterOption"
+          },
+          "type": "array"
+        },
+        "sort_categories": {
+          "items": {
+            "$ref": "#/definitions/hltb.FilterOption"
+          },
+          "type": "array"
+        },
+        "user_review_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "user_sorts": {
+          "description": "UserSorts and ListSorts are the sort values of hltb_users and hltb_lists.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.FilterOption": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Game": {
+      "properties": {
+        "added_stats_at": {
+          "description": "AddedStatsAt is the upstream added_stats timestamp.",
+          "example": "2026-11-29 10:31:02",
+          "type": "string"
+        },
+        "aliases": {
+          "description": "Aliases are the upstream game_alias values split on \", \" exactly as the\nsite's own frontend splits them. Empty when the record has no alias.",
+          "example": [
+            "Cyberpunk 2"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "community": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.Community"
+            }
+          ],
+          "description": "Community holds public aggregate counters only (no review content)."
+        },
+        "completion_levels": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.CompletionLevels"
+            }
+          ],
+          "description": "CompletionLevels are the upstream comp_lvl_* flags saying which play\nstyles the site tracks for the record."
+        },
+        "content_ratings": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.ContentRatings"
+            }
+          ],
+          "description": "ContentRatings holds the age-rating board values the upstream serves."
+        },
+        "custom_count": {
+          "example": 126,
+          "type": "integer"
+        },
+        "developers": {
+          "example": [
+            "CD Projekt RED"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "discussion_count": {
+          "description": "DiscussionCount and CustomCount are the upstream count_discussion and\ncount_custom counters.",
+          "example": 4,
+          "type": "integer"
+        },
+        "external_ids": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.ExternalIDs"
+            }
+          ],
+          "description": "ExternalIDs are the store and wiki identifiers the upstream links."
+        },
+        "extra_time_estimates": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.ExtraTimeEstimates"
+            }
+          ],
+          "description": "ExtraTimeEstimates holds the speedrun and co-op/multiplayer aggregates."
+        },
+        "extras": {
+          "description": "Extras carries every upstream props.pageProps key the typed response\ndoes not model, mirroring the upstream shape: objects hold only the\nmissing keys and arrays are aligned by index with null for rows without\nextra keys (for example game.data.game[0].game_name_date).",
+          "type": "object"
+        },
+        "genres": {
+          "example": [
+            "Role-Playing"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "ID is the upstream game id (the `/game/{id}` path value).",
+          "example": 2127,
+          "type": "integer"
+        },
+        "ign_map": {
+          "description": "IGNMap is the upstream ignMap object (an interactive-map descriptor, or\nnull when IGN has none for the game), verbatim.",
+          "type": "object"
+        },
+        "ign_wiki_nav": {
+          "description": "IGNWikiNav is the upstream ignWikiNav array: the IGN wiki guide\nnavigation links, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "ign_wiki_slug": {
+          "description": "IGNWikiSlug is the upstream ignWikiSlug page property.",
+          "example": "cyberpunk-2077",
+          "type": "string"
+        },
+        "image": {
+          "description": "Image is the upstream cover image file name (game_image).",
+          "example": "Cyberpunk-2077-2.jpg",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the upstream game_name.",
+          "example": "Cyberpunk 2077",
+          "type": "string"
+        },
+        "page_metadata": {
+          "description": "PageMetadata is the upstream pageMetadata object (title, image,\ndescription, canonical, template, noIndex), verbatim.",
+          "type": "object"
+        },
+        "parent_id": {
+          "description": "ParentID is the upstream game_parent: the base game id for a DLC, mod or\nhack record. Absent for base games.",
+          "example": 2127,
+          "type": "integer"
+        },
+        "platform_estimates": {
+          "description": "PlatformEstimates is the upstream platformData array: per-platform\ncompletion-time estimates, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "platform_groups": {
+          "description": "PlatformGroups is the upstream individuality array: estimates per\nplatform group, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "platforms": {
+          "description": "Platforms, Developers, Publishers and Genres are the upstream comma\nseparated profile fields split on \", \". Absent when the record has none.",
+          "example": [
+            "PC",
+            " PlayStation 5"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "publishers": {
+          "example": [
+            "CD Projekt"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "related_lists": {
+          "description": "RelatedLists is the upstream related array: public HowLongToBeat user\nlists that contain the game (list_id, list_name, stat_follows,\nuser_name, user_rights), verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "description": "Relationships is the upstream relationships array: DLC, expansions and\nrelated games with their own estimates, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "release_dates": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.ReleaseDates"
+            }
+          ],
+          "description": "ReleaseDates holds the region release dates the upstream serves."
+        },
+        "summary": {
+          "description": "Summary is the upstream profile_summary editorial text.",
+          "type": "string"
+        },
+        "time_estimates": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/hltb.TimeEstimates"
+            }
+          ],
+          "description": "TimeEstimates holds the four play-style completion-time aggregates."
+        },
+        "type": {
+          "description": "Type is the upstream game_type. Observed values are `game` and `dlc`;\nthe site's own frontend also handles `mod` and `hack`.",
+          "example": "game",
+          "type": "string"
+        },
+        "user_reviews": {
+          "description": "UserReviews is the upstream userReviews object: the review-score\nhistogram (score bucket to review count, plus review_count), verbatim.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ListSearch": {
+      "properties": {
+        "extras": {
+          "type": "object"
+        },
+        "lists": {
+          "items": {
+            "$ref": "#/definitions/hltb.ListSearchRow"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "page_total": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ListSearchRow": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "follows": {
+          "type": "integer"
+        },
+        "game_images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "length_avg_seconds": {
+          "description": "LengthAvgSeconds and LengthTotalSeconds are community time estimates in seconds.",
+          "type": "number"
+        },
+        "length_total_seconds": {
+          "type": "number"
+        },
+        "list_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "owner_name": {
+          "type": "string"
+        },
+        "owner_rights": {
+          "type": "integer"
+        },
+        "owner_url": {
+          "type": "string"
+        },
+        "total_dlc": {
+          "type": "integer"
+        },
+        "total_games": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.PlatformReviewScore": {
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.PlayTime": {
+      "properties": {
+        "sample_count": {
+          "type": "integer"
+        },
+        "seconds": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Popular": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream props.pageProps key the typed response\ndoes not model, mirroring the upstream shape: objects hold only the\nmissing keys and arrays are aligned by index with null for rows without\nextra keys (for example indexStats.data.popularGames[0].game_name_date).",
+          "type": "object"
+        },
+        "game_pass": {
+          "description": "GamePass is the upstream gamepassData array: the Xbox Game Pass module\nthe home page renders next to the popular games, verbatim.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/hltb.PopularGame"
+          },
+          "type": "array"
+        },
+        "page_metadata": {
+          "description": "PageMetadata is the upstream pageMetadata object, verbatim.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.PopularCommunity": {
+      "properties": {
+        "backlog_count": {
+          "example": 19107,
+          "type": "integer"
+        },
+        "completed_count": {
+          "example": 23049,
+          "type": "integer"
+        },
+        "playing_count": {
+          "example": 659,
+          "type": "integer"
+        },
+        "retired_count": {
+          "example": 1118,
+          "type": "integer"
+        },
+        "review_count": {
+          "example": 7453,
+          "type": "integer"
+        },
+        "review_score": {
+          "example": 84,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.PopularGame": {
+      "properties": {
+        "aliases": {
+          "example": [
+            "Cyberpunk 2"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "community": {
+          "$ref": "#/definitions/hltb.PopularCommunity"
+        },
+        "id": {
+          "example": 2127,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Cyberpunk 2077",
+          "type": "string"
+        },
+        "platforms": {
+          "example": [
+            "PC",
+            " PlayStation 5"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "popularity": {
+          "description": "Popularity is the upstream profile_popular counter that orders this\nfeed. It is passed through as served, not computed here.",
+          "example": 1629,
+          "type": "integer"
+        },
+        "release_year": {
+          "example": 2020,
+          "type": "integer"
+        },
+        "time_estimates": {
+          "$ref": "#/definitions/hltb.TimeEstimates"
+        },
+        "type": {
+          "example": "game",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.ReleaseDates": {
+      "properties": {
+        "europe": {
+          "example": "2020-12-10",
+          "type": "string"
+        },
+        "japan": {
+          "example": "2020-12-10",
+          "type": "string"
+        },
+        "north_america": {
+          "example": "2020-12-10",
+          "type": "string"
+        },
+        "world": {
+          "example": "2020-12-10",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Review": {
+      "properties": {
+        "admin_omit": {
+          "description": "AdminOmit is 1 when the site hides the review from other visitors.",
+          "type": "integer"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "backlog": {
+          "type": "boolean"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "completed_at": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every other upstream key of this review.",
+          "type": "object"
+        },
+        "game_id": {
+          "description": "GameID, GameName and GameImageURL are set on a user's reviews.",
+          "type": "integer"
+        },
+        "game_image_url": {
+          "type": "string"
+        },
+        "game_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "invested_pro": {
+          "description": "InvestedProgress and InvestedSpeedrun are the site's invested_pro and invested_sp (seconds).",
+          "type": "integer"
+        },
+        "invested_sp": {
+          "type": "integer"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "play_count": {
+          "type": "integer"
+        },
+        "playing": {
+          "description": "Playthrough state of the review's entry: exactly one list is set.",
+          "type": "boolean"
+        },
+        "private": {
+          "description": "Private is the author's set_privacy value (0 = public profile).",
+          "type": "integer"
+        },
+        "profile_url": {
+          "type": "string"
+        },
+        "replay": {
+          "type": "boolean"
+        },
+        "retired": {
+          "type": "boolean"
+        },
+        "score": {
+          "description": "Score is the 0-100 review score.",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Text is the written review.",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "UpdatedAt and CompletedAt are the site's date strings.",
+          "type": "string"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "user_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Reviews": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the page's other upstream keys (the game record, the IGN review, the user profile record, the score histogram, page metadata).",
+          "type": "object"
+        },
+        "game_id": {
+          "description": "GameID and GameName are set for a game's reviews; User for a user's.",
+          "type": "integer"
+        },
+        "game_name": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "page_total": {
+          "description": "PageTotal and PageSize come from the site; 50 reviews per page.",
+          "type": "integer"
+        },
+        "platform_scores": {
+          "description": "PlatformScores are the site's per-platform average scores.",
+          "items": {
+            "$ref": "#/definitions/hltb.PlatformReviewScore"
+          },
+          "type": "array"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/hltb.Review"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "user_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Search": {
+      "properties": {
+        "extras": {
+          "description": "Extras mirrors the upstream response shape: objects hold only the keys\nthe typed fields lack and `data` is aligned by index with the games.",
+          "type": "object"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/hltb.SearchGame"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "page_total": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.SearchCounts": {
+      "properties": {
+        "backlog": {
+          "type": "integer"
+        },
+        "completed": {
+          "type": "integer"
+        },
+        "playing": {
+          "type": "integer"
+        },
+        "retired": {
+          "type": "integer"
+        },
+        "reviews": {
+          "type": "integer"
+        },
+        "speedruns": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.SearchGame": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/definitions/hltb.SearchCounts"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "popularity": {
+          "type": "integer"
+        },
+        "release_year": {
+          "type": "integer"
+        },
+        "review_score": {
+          "type": "integer"
+        },
+        "times": {
+          "$ref": "#/definitions/hltb.SearchTimes"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.SearchTimes": {
+      "properties": {
+        "all_styles": {
+          "$ref": "#/definitions/hltb.PlayTime"
+        },
+        "completionist": {
+          "$ref": "#/definitions/hltb.PlayTime"
+        },
+        "main": {
+          "$ref": "#/definitions/hltb.PlayTime"
+        },
+        "main_plus_extras": {
+          "$ref": "#/definitions/hltb.PlayTime"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.StatCategories": {
+      "properties": {
+        "best_rated": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "longest": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "most_backlogged": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "most_completed": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "most_retired": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "most_reviews": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "most_speedruns": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "shortest": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "top_playing": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        },
+        "worst_rated": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatGame"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.StatGame": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "stat": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.StatPlatform": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "platform": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.StatPopularGame": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "popular": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.StatYear": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.Stats": {
+      "properties": {
+        "avg_rating": {
+          "type": "integer"
+        },
+        "avg_time": {
+          "type": "string"
+        },
+        "categories": {
+          "$ref": "#/definitions/hltb.StatCategories"
+        },
+        "extras": {
+          "description": "Extras carries every upstream statistics key the typed fields do not\nmodel, mirroring the upstream response shape.",
+          "type": "object"
+        },
+        "filters": {
+          "$ref": "#/definitions/hltb.StatsFilters"
+        },
+        "platforms": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatPlatform"
+          },
+          "type": "array"
+        },
+        "playthroughs": {
+          "type": "string"
+        },
+        "popular_games": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatPopularGame"
+          },
+          "type": "array"
+        },
+        "total_releases": {
+          "type": "integer"
+        },
+        "years": {
+          "items": {
+            "$ref": "#/definitions/hltb.StatYear"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.StatsFilters": {
+      "properties": {
+        "flows": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "perspectives": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.TimeEstimate": {
+      "properties": {
+        "average_seconds": {
+          "example": 98349,
+          "type": "integer"
+        },
+        "high_seconds": {
+          "example": 156888,
+          "type": "integer"
+        },
+        "low_seconds": {
+          "example": 65088,
+          "type": "integer"
+        },
+        "median_seconds": {
+          "example": 90000,
+          "type": "integer"
+        },
+        "sample_count": {
+          "example": 2110,
+          "type": "integer"
+        },
+        "seconds": {
+          "example": 94175,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.TimeEstimates": {
+      "properties": {
+        "all_styles": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "completionist": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "main": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        },
+        "main_plus_extras": {
+          "$ref": "#/definitions/hltb.TimeEstimate"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.UserSearch": {
+      "properties": {
+        "extras": {
+          "description": "Extras mirrors the upstream response shape: objects hold only the keys\nthe typed fields lack and `data` is aligned by index with the users\n(set_nowplaying, for example).",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "page_total": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "users": {
+          "items": {
+            "$ref": "#/definitions/hltb.UserSearchRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.UserSearchRow": {
+      "properties": {
+        "avatar": {
+          "description": "Avatar is the avatar file name; AvatarURL is empty for the site's default avatar.",
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "backlog": {
+          "type": "integer"
+        },
+        "birthday": {
+          "type": "string"
+        },
+        "completed": {
+          "type": "integer"
+        },
+        "donated": {
+          "type": "integer"
+        },
+        "first_sign_in": {
+          "type": "string"
+        },
+        "gender": {
+          "type": "string"
+        },
+        "last_sign_in": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "posts": {
+          "type": "integer"
+        },
+        "profile_url": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "user_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.UserStatRow": {
+      "properties": {
+        "profile_url": {
+          "type": "string"
+        },
+        "stat": {
+          "type": "integer"
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "user_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltb.UserStats": {
+      "properties": {
+        "badges": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Badges maps each badge name to the number of users holding it.",
+          "type": "object"
+        },
+        "extras": {
+          "type": "object"
+        },
+        "female": {
+          "type": "integer"
+        },
+        "male": {
+          "type": "integer"
+        },
+        "most_backlogs": {
+          "items": {
+            "$ref": "#/definitions/hltb.UserStatRow"
+          },
+          "type": "array"
+        },
+        "most_completions": {
+          "items": {
+            "$ref": "#/definitions/hltb.UserStatRow"
+          },
+          "type": "array"
+        },
+        "most_discussion_posts": {
+          "items": {
+            "$ref": "#/definitions/hltb.UserStatRow"
+          },
+          "type": "array"
+        },
+        "most_retired": {
+          "description": "Rankings are the four top-50 lists, keyed by the upstream category.",
+          "items": {
+            "$ref": "#/definitions/hltb.UserStatRow"
+          },
+          "type": "array"
+        },
+        "total_users": {
+          "description": "TotalUsers is the site's rounded user count text (for example \"714K\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/hltb/filters": {
+      "get": {
+        "description": "Returns the complete pinned value spaces for every enum-like hltb_search and hltb_stats parameter: platforms, perspectives, flows, genres, release years, sort categories, length-range categories, modifiers, filter modes (include/exclude) and the Game Pass toggle values. Every set was enumerated from HowLongToBeat's own search-filter controls on 2026-11-11 and cold-checked against the live search API. This endpoint is served from the pinned local set and makes no upstream request.",
+        "operationId": "hltb-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.FilterCatalog"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List HowLongToBeat's pinned search and statistics filter values",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/game-reviews": {
+      "get": {
+        "description": "Returns one page (50) of the written reviews on a HowLongToBeat game, read from the server-rendered /game/{id}/reviews/{sort}/{page} page. Each review carries its author (user id, user name, profile and avatar URLs), platform, score (0-100), review text, playthrough list state, play count, update and completion dates, and the site's invested-time and moderation fields, with the page's total, page count, per-platform average scores and the game record, IGN review and page metadata under extras. sort is latest (recently updated, default) or score. Reviews the site hides from other visitors carry admin_omit 1. An unknown game returns 404.",
+        "operationId": "hltb-game-reviews",
+        "parameters": [
+          {
+            "description": "HowLongToBeat game id, from hltb_search or hltb_popular",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2127
+          },
+          {
+            "default": "latest",
+            "description": "Review order",
+            "enum": [
+              "latest",
+              "score"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based page of 50 reviews",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.Reviews"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a HowLongToBeat game's written reviews",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/game/{id}": {
+      "get": {
+        "description": "Returns one public HowLongToBeat game record: id, name, aliases, type, the base-game id when the record is DLC, the platform, developer, publisher and genre lists, the four regional release dates, age-rating values, public aggregate counters, and the four play-style completion-time aggregates (main, main_plus_extras, completionist, all_styles) with each style's sample count and upstream average/median/low/high where served. Mirrors HowLongToBeat's public GET /game/{id} page and the game object in its server-rendered __NEXT_DATA__ payload, read through the qualified browser_chrome_154_windows@fresh transport profile. Every time value is a community-submitted estimate in seconds, not a guarantee, and a play style with no submissions reports a zero sample count. An unknown id returns 404. Also returns the editorial summary, cover image name, external ids, speedrun and co-op/multiplayer estimates, per-platform estimates and the DLC/related-game graph, plus the review-score histogram (user_reviews), the public user lists that contain the game with their owners' user names (related_lists), the IGN map and wiki navigation widgets, the page metadata, and every other upstream field under extras. The game page serves no review text, so none is returned.",
+        "operationId": "hltb-game",
+        "parameters": [
+          {
+            "description": "HowLongToBeat game id, as returned by hltb_popular or taken from a HowLongToBeat /game/{id} URL",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2127
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.Game"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one HowLongToBeat game's public catalog record and community time estimates",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/lists": {
+      "get": {
+        "description": "Searches HowLongToBeat's public user lists (collections) and returns one page: total, page, total pages, page size and, for each list, the list id, name, description, follower count, game and DLC counts, average and total length in seconds, cover image file names, and the owner's user name, profile URL and site rights level. Mirrors the site's own POST /api/search/site request with searchType lists, using the same short-lived token flow as hltb_search. Owner identity is returned as the site serves it. An empty q is the site's browse of all lists. Sort values: follows (default), updated, totalgames, totallength, name. Other upstream keys are returned under extras.",
+        "operationId": "hltb-lists",
+        "parameters": [
+          {
+            "description": "Free-text list search terms; empty returns the site's browse of all lists",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based result page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-25",
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "default": "follows",
+            "description": "Sort order",
+            "enum": [
+              "follows",
+              "updated",
+              "totalgames",
+              "totallength",
+              "name"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.ListSearch"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search HowLongToBeat user lists",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/popular": {
+      "get": {
+        "description": "Returns the popular-games module HowLongToBeat renders on its own home page, in the upstream order: each row's id, name, aliases, type, platform list, release year, the profile_popular counter that orders the feed, public aggregate counters, and the four play-style completion-time headline values with sample counts. Mirrors HowLongToBeat's public GET / page and the indexStats.data.popularGames payload in its server-rendered __NEXT_DATA__, read through the qualified browser_chrome_154_windows@fresh transport profile. Row ids can be passed to hltb_game for the full record. Every time value is a community estimate in seconds, not a guarantee. Also returns the Xbox Game Pass module (game_pass), the page metadata and every other upstream field under extras, including each row's fields the typed rows do not model.",
+        "operationId": "hltb-popular",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.Popular"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List HowLongToBeat's homepage popular-games feed",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/search": {
+      "get": {
+        "description": "Searches the public HowLongToBeat game catalogue and returns one page of results: total, current page, total pages, page size, and each game's id, name, alias, type, release year, platform, popularity, aggregate review score, the four play-style completion-time aggregates with sample counts, and the public aggregate counters. Mirrors HowLongToBeat's own POST /api/search/site request. The site protects that endpoint with a short-lived token minted by GET /api/search/site/init; this endpoint mints the token with the qualified request profile, uses it immediately and refreshes it once on a 403 (the site's own client behaviour). The token is never logged, persisted or synthesized. All filters are the site's own controls: platform/genre/perspective/flow/year multi-selects with include/exclude modes, sort and length-range categories, hour range, modifiers and the Game Pass toggle. Value spaces are served by hltb_filters. An empty q returns the site's catalogue browse. Every upstream field the typed rows do not model (cover image names, completion-level flags, game_name_date, the response colour, title and category, userData) is returned under extras, aligned by index with the games.",
+        "operationId": "hltb-search",
+        "parameters": [
+          {
+            "description": "Free-text game search terms; empty returns the site's catalogue browse",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based result page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-25",
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "default": "popular",
+            "description": "Sort category from hltb_filters sort_categories",
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": "main",
+            "description": "Length range category from hltb_filters range_categories",
+            "in": "query",
+            "name": "range_category",
+            "type": "string"
+          },
+          {
+            "description": "Optional minimum length in whole hours",
+            "in": "query",
+            "name": "min_hours",
+            "type": "integer"
+          },
+          {
+            "description": "Optional maximum length in whole hours",
+            "in": "query",
+            "name": "max_hours",
+            "type": "integer"
+          },
+          {
+            "description": "Comma-separated platform values from hltb_filters platforms",
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "platform_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated genre values from hltb_filters genres",
+            "in": "query",
+            "name": "genre",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "genre_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated perspective values from hltb_filters perspectives",
+            "in": "query",
+            "name": "perspective",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "perspective_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated flow values from hltb_filters flows",
+            "in": "query",
+            "name": "flow",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "flow_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated release years from hltb_filters years",
+            "in": "query",
+            "name": "year",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "year_mode",
+            "type": "string"
+          },
+          {
+            "description": "Modifier from hltb_filters modifiers",
+            "in": "query",
+            "name": "modifier",
+            "type": "string"
+          },
+          {
+            "description": "Apply the site's Game Pass toggle",
+            "in": "query",
+            "name": "game_pass",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.Search"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search HowLongToBeat's public game catalogue",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/stats": {
+      "get": {
+        "description": "Returns the public game-statistics payload HowLongToBeat renders on its Statistics page: the selected filter labels, total releases, average completion time and rating, playthrough count, the per-year release counts, the per-platform release counts, the site's popular-games module, and its ten ranked category lists (most completed, most backlogged, most retired, top playing, best rated, worst rated, most speedruns, most reviews, shortest and longest games). Mirrors the site's own GET /api/stats/games request; anonymous and no search token is required. Filters are the site's own game-statistics multi-selects: genre, perspective, flow, platform and release year, each with include/exclude modes. Value spaces are served by hltb_filters. Every counter and ranking is the site's own aggregate, not computed here. Upstream keys the typed lists do not model are returned under extras.",
+        "operationId": "hltb-stats",
+        "parameters": [
+          {
+            "description": "Comma-separated genre values from hltb_filters genres",
+            "in": "query",
+            "name": "genre",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "genre_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated perspective values from hltb_filters perspectives",
+            "in": "query",
+            "name": "perspective",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "perspective_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated flow values from hltb_filters flows",
+            "in": "query",
+            "name": "flow",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "flow_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated platform values from hltb_filters platforms",
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "platform_mode",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated release years from hltb_filters years",
+            "in": "query",
+            "name": "year",
+            "type": "string"
+          },
+          {
+            "default": "include",
+            "description": "include or exclude",
+            "in": "query",
+            "name": "year_mode",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.Stats"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read HowLongToBeat's public game statistics",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/user-reviews": {
+      "get": {
+        "description": "Returns one page (50) of the written reviews a HowLongToBeat user has posted, read from the server-rendered /user/{name}/reviews/{sort}/{page} page. Each review carries the game (id, name, cover image URL), platform, score (0-100), review text, playthrough list state, play count and dates, with the author's id and name on the response and the full public profile record the page serves (profile fields, linked accounts, counters) under extras. sort is latest (default), score, completion or alphabetical. A user with no written reviews returns an empty list; an unknown user returns 404.",
+        "operationId": "hltb-user-reviews",
+        "parameters": [
+          {
+            "description": "HowLongToBeat user name, from hltb_users",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "tiamat911"
+          },
+          {
+            "default": "latest",
+            "description": "Review order",
+            "enum": [
+              "latest",
+              "score",
+              "completion",
+              "alphabetical"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based page of 50 reviews",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.Reviews"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a HowLongToBeat user's written reviews",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/user-stats": {
+      "get": {
+        "description": "Returns the public community statistics HowLongToBeat serves at GET /api/stats/users: the rounded total user count and gender split, the four top-50 user rankings (most retired, most completions, most backlogs, most discussion posts) with each user's id, name, profile URL and count, and the badge counts. Anonymous; no search token is needed. Rankings name real users as the site publishes them. Upstream keys the typed fields do not model are returned under extras.",
+        "operationId": "hltb-user-stats",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.UserStats"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read HowLongToBeat's community user statistics",
+        "tags": [
+          "hltb"
+        ]
+      }
+    },
+    "/hltb/users": {
+      "get": {
+        "description": "Searches HowLongToBeat's public user directory and returns one page of users: total, page, total pages, page size and, for each user, the user id, user name, profile and avatar URLs, the public profile fields the site lists (gender, birthday, location), first and last sign-in times, and the completed, backlog, post and donation counters. Mirrors the site's own POST /api/search/site request with searchType users, using the same short-lived token flow as hltb_search (minted with the qualified profile, refreshed once on a 403, never logged or persisted). Identity fields are returned as the site serves them. An empty q is the site's browse of all users. Sort values: postcount (default), name, gender, numbacklog, numcomp. Upstream keys the typed rows do not model (set_nowplaying) are returned under extras, aligned by index with the users. Pass a user name to hltb_user_reviews for that user's written reviews.",
+        "operationId": "hltb-users",
+        "parameters": [
+          {
+            "description": "Free-text user name search terms; empty returns the site's browse of all users",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based result page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-25",
+            "in": "query",
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "default": "postcount",
+            "description": "Sort order",
+            "enum": [
+              "postcount",
+              "name",
+              "gender",
+              "numbacklog",
+              "numcomp"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltb.UserSearch"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search HowLongToBeat users",
+        "tags": [
+          "hltb"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "hltb"
+    }
+  ]
+}
